@@ -1,0 +1,392 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sonora-canvas: #000000;
+    --sonora-surface: rgba(255, 255, 255, 0.04);
+    --sonora-elevated: rgba(255, 255, 255, 0.08);
+    --sonora-accent: #1db954;
+    --sonora-accent-hover: #1ed760;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: #000000;
+    background-color: var(--sonora-canvas);
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Sleek cosmic range inputs for player scrub, volume, and EQ */
+input[type="range"].sonora-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #1db954 0%,
+    #14b8a6 calc(var(--range-pct, 0%) * 0.6),
+    #22d3ee var(--range-pct, 0%),
+    rgba(255, 255, 255, 0.16) var(--range-pct, 0%),
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  cursor: pointer;
+}
+
+input[type="range"].sonora-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="range"].sonora-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.55);
+  margin-top: -4px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].sonora-range:hover::-webkit-slider-thumb {
+  transform: scale(1.22);
+  background: #22d3ee;
+}
+
+/* Vertical EQ slider styling */
+input[type="range"].eq-vertical {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  -webkit-appearance: slider-vertical;
+  appearance: auto;
+  accent-color: #1db954;
+  cursor: pointer;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* 3-bar animated soundwave equalizer (transform-only 60fps + spectrum color shift) */
+@keyframes sonora-eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cosmic-color-shift {
+  0%, 100% {
+    color: #1ed760;
+    filter: drop-shadow(0 0 6px rgba(30, 215, 96, 0.55));
+  }
+  33% {
+    color: #22d3ee;
+    filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.55));
+  }
+  66% {
+    color: #fbbf24;
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.5));
+  }
+}
+
+@keyframes cosmic-bar-shift {
+  0%, 100% {
+    background-color: #1ed760;
+  }
+  35% {
+    background-color: #22d3ee;
+  }
+  70% {
+    background-color: #fbbf24;
+  }
+}
+
+.sonora-eq-bar {
+  height: 14px;
+  will-change: transform;
+}
+
+.sonora-eq-bar-1 {
+  animation:
+    sonora-eq-pulse 0.72s ease-in-out infinite,
+    cosmic-bar-shift 4.2s ease-in-out infinite;
+}
+
+.sonora-eq-bar-2 {
+  animation:
+    sonora-eq-pulse 0.54s ease-in-out 0.16s infinite,
+    cosmic-bar-shift 4.2s ease-in-out 1.4s infinite;
+}
+
+.sonora-eq-bar-3 {
+  animation:
+    sonora-eq-pulse 0.66s ease-in-out 0.3s infinite,
+    cosmic-bar-shift 4.2s ease-in-out 2.8s infinite;
+}
+
+.sonora-cosmic-icon {
+  animation: cosmic-color-shift 5.5s ease-in-out infinite;
+  will-change: filter;
+}
+
+/* Sonora orbital brand ring rotation (16s idle, speeds up gently when playing) */
+@keyframes cosmic-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cosmic-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Hue oscillation strictly bounded to emerald -> cyan -> gold (never purple) */
+@keyframes cosmic-aurora-hue {
+  0%, 100% {
+    filter: hue-rotate(0deg) saturate(1.1);
+  }
+  33% {
+    filter: hue-rotate(36deg) saturate(1.2);
+  }
+  66% {
+    filter: hue-rotate(-72deg) saturate(1.15);
+  }
+}
+
+.sonora-orbit-ring {
+  transform-origin: center;
+  will-change: transform;
+  animation: cosmic-orbit-spin 16s linear infinite;
+}
+
+.sonora-orbit-ring--playing {
+  animation:
+    cosmic-orbit-spin 6.5s linear infinite,
+    cosmic-aurora-hue 6s ease-in-out infinite;
+}
+
+.sonora-orbit-ring-inner {
+  transform-origin: center;
+  will-change: transform;
+  animation: cosmic-orbit-reverse 22s linear infinite;
+}
+
+.sonora-orbit-ring-inner--playing {
+  animation-duration: 9s;
+}
+
+/* Play button cosmic color-changing aurora pulse halo */
+@keyframes cosmic-play-halo {
+  0%, 100% {
+    transform: scale(0.95) rotate(0deg);
+    opacity: 0.62;
+    filter: blur(6px) hue-rotate(0deg);
+  }
+  33% {
+    transform: scale(1.26) rotate(120deg);
+    opacity: 0.95;
+    filter: blur(8px) hue-rotate(38deg);
+  }
+  66% {
+    transform: scale(1.14) rotate(240deg);
+    opacity: 0.85;
+    filter: blur(7px) hue-rotate(-70deg);
+  }
+}
+
+.sonora-play-halo {
+  will-change: transform, opacity, filter;
+  animation: cosmic-play-halo 3.6s ease-in-out infinite;
+}
+
+/* Heart springy pop & dual cosmic sparkle rings when liking a song */
+@keyframes cosmic-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.34) rotate(-6deg);
+  }
+  70% {
+    transform: scale(0.92) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cosmic-heart-ring {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.sonora-heart-pop {
+  will-change: transform;
+  animation: cosmic-heart-pop 440ms cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+.sonora-heart-ring {
+  will-change: transform, opacity;
+  animation: cosmic-heart-ring 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Live Cosmic Nebula Drifts for Backdrop (pure black + emerald/cyan/gold, zero purple) */
+@keyframes nebula-drift-1 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 0.72;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+    opacity: 0.95;
+    filter: hue-rotate(34deg);
+  }
+}
+
+@keyframes nebula-drift-2 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1.04);
+    opacity: 0.7;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-9%, -6%, 0) scale(1.16);
+    opacity: 0.92;
+    filter: hue-rotate(-68deg);
+  }
+}
+
+@keyframes nebula-drift-3 {
+  0%, 100% {
+    transform: translate3d(-4%, 2%, 0) scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(6%, -5%, 0) scale(1.1);
+    opacity: 0.85;
+  }
+}
+
+.sonora-nebula-1 {
+  will-change: transform, opacity, filter;
+  animation: nebula-drift-1 22s ease-in-out infinite;
+}
+
+.sonora-nebula-2 {
+  will-change: transform, opacity, filter;
+  animation: nebula-drift-2 26s ease-in-out infinite;
+}
+
+.sonora-nebula-3 {
+  will-change: transform, opacity;
+  animation: nebula-drift-3 19s ease-in-out infinite;
+}
+
+/* Shimmer sweep for featured cosmic spots (Catalog pill, Hero border, Active row) */
+@keyframes cosmic-gradient-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.sonora-cosmic-flow {
+  background-size: 220% 220%;
+  animation: cosmic-gradient-flow 7s ease-in-out infinite;
+}
+
+@keyframes cosmic-radio-ping {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.sonora-radio-ping {
+  will-change: transform, opacity;
+  animation: cosmic-radio-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sonora-eq-bar {
+    animation: none !important;
+    transform: scaleY(0.65);
+  }
+
+  .sonora-orbit-ring,
+  .sonora-orbit-ring--playing,
+  .sonora-orbit-ring-inner,
+  .sonora-orbit-ring-inner--playing,
+  .sonora-play-halo,
+  .sonora-heart-pop,
+  .sonora-heart-ring,
+  .sonora-cosmic-icon,
+  .sonora-nebula-1,
+  .sonora-nebula-2,
+  .sonora-nebula-3,
+  .sonora-cosmic-flow,
+  .sonora-radio-ping {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User listening preferences and audio equalizer profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "topGenres": {
+          "type": "array",
+          "description": "Up to 10 preferred genres derived from listening history."
+        },
+        "topArtists": {
+          "type": "array",
+          "description": "Up to 10 preferred artists derived from listening history."
+        },
+        "eqPreset": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "topGenres", "topArtists", "updatedAt"]
+    },
+    "ListeningHistoryItem": {
+      "title": "ListeningHistoryItem",
+      "description": "A played track recorded in a user's listening history for personalized daily recommendations.",
+      "type": "object",
+      "properties": {
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "album": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "genre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "artworkUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "previewUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "durationMs": {
+          "type": "number"
+        },
+        "releaseDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "playedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["trackId", "title", "artist", "genre", "durationMs", "playedAt"]
+    },
+    "JoinedPlaylistRef": {
+      "title": "JoinedPlaylistRef",
+      "description": "Reference to a collaborative playlist joined by a user.",
+      "type": "object",
+      "properties": {
+        "playlistId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["playlistId", "title", "joinedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Custom user playlist supporting public sharing and real-time friend collaboration.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "isCollaborative": {
+          "type": "boolean"
+        },
+        "inviteCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "ownerId",
+        "ownerName",
+        "coverUrl",
+        "isPublic",
+        "isCollaborative",
+        "inviteCode",
+        "trackCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlaylistCollaborator": {
+      "title": "PlaylistCollaborator",
+      "description": "Authorized friend collaborator on a playlist.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["editor"]
+        },
+        "inviteCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "inviteCode", "joinedAt"]
+    },
+    "PlaylistTrack": {
+      "title": "PlaylistTrack",
+      "description": "Track entry inside a playlist with collaborator attribution.",
+      "type": "object",
+      "properties": {
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "album": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "genre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "artworkUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "previewUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "durationMs": {
+          "type": "number"
+        },
+        "releaseDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "addedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trackId",
+        "title",
+        "artist",
+        "album",
+        "genre",
+        "artworkUrl",
+        "previewUrl",
+        "durationMs",
+        "releaseDate",
+        "addedByUid",
+        "addedByName",
+        "addedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User listening profile and audio preferences, isolated to the owner."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/ListeningHistoryItem" },
+      "description": "User listening history items used for personalized daily mixes."
+    },
+    "/users/{userId}/joinedPlaylists/{playlistId}": {
+      "schema": { "$ref": "#/entities/JoinedPlaylistRef" },
+      "description": "Collaborative playlists joined by this user."
+    },
+    "/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Custom playlists supporting public sharing and collaborative editing."
+    },
+    "/playlists/{playlistId}/collaborators/{collaboratorUid}": {
+      "schema": { "$ref": "#/entities/PlaylistCollaborator" },
+      "description": "Collaborators authorized to add or remove tracks in a collaborative playlist."
+    },
+    "/playlists/{playlistId}/tracks/{trackEntryId}": {
+      "schema": { "$ref": "#/entities/PlaylistTrack" },
+      "description": "Tracks belonging to a playlist."
+    }
+  }
+}

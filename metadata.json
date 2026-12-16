@@ -1,0 +1,6 @@
+{
+  "name": "Sonora",
+  "description": "Music streaming platform with automatic latest releases, daily personalized mixes, real-time synced lyrics, 5-band audio equalizer, offline listening vault, and collaborative friend playlists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
